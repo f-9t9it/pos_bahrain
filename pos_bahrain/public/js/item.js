@@ -70,7 +70,7 @@ function check_batch_item_stock(item_code) {
     callback: function (r) {
       if (r.message !== undefined) {
         const stock_qty = r.message;
-        if (stock_qty > 0) {
+        if (stock_qty == 0) {
           frm.set_df_property('has_batch_no', 'read_only', 0);
           
         } 
