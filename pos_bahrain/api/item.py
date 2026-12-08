@@ -13,24 +13,8 @@ from erpnext.stock.doctype.item.item import get_item_defaults
 from erpnext.setup.doctype.item_group.item_group import get_item_group_defaults
 from functools import partial
 from toolz import groupby, merge, valmap, compose, get, excepts, first, pluck
-from erpnext.stock.utils import  get_latest_stock_qty
 from pos_bahrain.utils import key_by
 
-@frappe.whitelist()
-def get_item_stock(item_code):
-    total_stock = 0
-    companies = frappe.get_all("Company", pluck="name")
-    for company in companies:
-        warehouses = frappe.get_all(
-            "Warehouse", filters={"company": company, "is_group":0}, pluck="name"
-        )
-        for warehouse in warehouses:
-            stock =  get_latest_stock_qty(
-                    item_code=item_code,
-                    warehouse=warehouse
-                ) or 0
-            total_stock += stock
-    return total_stock
 
 @frappe.whitelist()
 def get_pos_data():

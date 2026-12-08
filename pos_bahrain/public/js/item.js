@@ -3,13 +3,6 @@ frappe.ui.form.on('Item', {
         // alert("hei")
       await show_prices(frm);
       await hide_storage_location(frm);
-      if(!frm.is_new())
-      {
-        if(frm.doc.has_batch_no == 1)
-        {
-          check_batch_item_stock(frm.doc.item_code, frm);
-        }
-      }
     }
   });
   
@@ -61,20 +54,4 @@ frappe.ui.form.on('Item', {
   }
   
 
-function check_batch_item_stock(item_code, frm) {
-  frappe.call({
-    method: 'pos_bahrain.api.item.get_item_stock',
-    args: {
-      item_code: item_code
-    },
-    callback: function (r) {
-      if (r.message !== undefined) {
-        const stock_qty = r.message;
-        if (stock_qty == 0) {
-          frm.set_df_property('has_batch_no', 'read_only', 0);
-          
-        } 
-      }
-    }
-  });
-}
+
