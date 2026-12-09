@@ -1,4 +1,5 @@
 async function set_series(frm){
+    if(frm.is_new()){
     frappe.db.get_single_value("POS Bahrain Settings", "enable_naming_series_settings").then(async (enable_naming_series_settings) => {
     if(enable_naming_series_settings == 1){
     var naming_series = '';
@@ -25,6 +26,7 @@ async function set_series(frm){
     frm.refresh_field("naming_series");
 }
 });
+    }
 }
 
 
