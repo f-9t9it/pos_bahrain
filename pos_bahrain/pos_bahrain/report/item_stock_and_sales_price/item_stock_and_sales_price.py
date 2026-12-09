@@ -30,7 +30,7 @@ def execute(filters=None):
 		ib.barcode as barcode,
 		b.actual_qty as warehouse_quantity,
 		(SELECT price_list_rate FROM `tabItem Price` WHERE `tabItem Price`.item_code = i.name AND `tabItem Price`.price_list = id.default_price_list LIMIT 1) as selling_price,
-		(SELECT valuation_rate FROM `tabStock Ledger Entry` WHERE `tabStock Ledger Entry`.item_code = i.name AND `tabStock Ledger Entry`.warehouse = %(warehouse)s AND `tabStock Ledger Entry`.voucher_type = 'Sales Invoice' ORDER BY `tabStock Ledger Entry`.posting_date DESC, `tabStock Ledger Entry`.posting_time DESC, `tabStock Ledger Entry`.creation DESC LIMIT 1) as valuation_rate
+		(SELECT valuation_rate FROM `tabStock Ledger Entry` WHERE `tabStock Ledger Entry`.item_code = i.name AND `tabStock Ledger Entry`.warehouse = %(warehouse)s ORDER BY `tabStock Ledger Entry`.posting_date DESC, `tabStock Ledger Entry`.posting_time DESC, `tabStock Ledger Entry`.creation DESC LIMIT 1) as valuation_rate
 		FROM `tabItem` as i
 		LEFT JOIN `tabItem Barcode` as ib ON i.name = ib.parent
 		LEFT JOIN `tabItem Default` as id ON  i.name = id.parent AND id.company = %(company)s
