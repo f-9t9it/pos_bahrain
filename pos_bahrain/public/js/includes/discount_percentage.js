@@ -16,14 +16,18 @@ function _apply_pb_discount_percentage(doctype) {
 function _apply_pb_discount_percentage_on_item_code(doctype) {
   frappe.ui.form.on(doctype, {
     item_code: function (frm, cdt, cdn) {
+      setTimeout(() => {
       frappe.model.set_value(
         cdt,
         cdn,
         'discount_percentage',
         frm.doc.pb_discount_percentage
       );
+      console.log('discount_percentage', frm.doc.pb_discount_percentage)
+     } , 1000);
     },
   });
+  
 }
 
 ['Quotation', 'Sales Order', 'Sales Invoice'].forEach((doctype) =>
