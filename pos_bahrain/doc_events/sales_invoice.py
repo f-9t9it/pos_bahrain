@@ -40,6 +40,10 @@ def update_batch_qty(doc):
 def before_insert(doc, method):
     if doc.auto_repeat:
         doc.delivery_date = doc.posting_date
+    if doc.pos_profile:
+        pos_profile = frappe.get_doc("POS Profile", doc.pos_profile)
+        doc.set_warehouse = pos_profile.warehouse
+
 def validate(doc, method):
     # if (
     #     doc.is_pos
@@ -68,9 +72,7 @@ def validate(doc, method):
 
     _validate_return_series(doc)
     # doc.pb_available_balance = get_customer_account_balance(doc.customer)
-    if doc.pos_profile:
-        pos_profile = frappe.get_doc("POS Profile", doc.pos_profile)
-        doc.set_warehouse = pos_profile.warehouse
+    
 
 def before_save(doc, method):
     set_cost_center(doc)
