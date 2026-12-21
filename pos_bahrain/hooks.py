@@ -117,6 +117,7 @@ doctype_js = {
 	"Stock Reconciliation": "public/js/stock_reconciliation.js",
 	"Batch":"public/js/batch.js",
 	"Item Variant Settings":"public/js/item_variant_settings.js",
+	"Journal Entry":"public/js/journal_entry.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 doctype_tree_js = {"Warehouse" : "public/js/warehouse_tree.js", "Account":"public/js/account_tree.js"}
