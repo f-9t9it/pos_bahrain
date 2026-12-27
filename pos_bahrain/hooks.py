@@ -31,6 +31,7 @@ app_include_js = [
 	"assets/pos_bahrain/js/scripts/extensions/hide_sales_return.js",
 	"assets/pos_bahrain/js/scripts/extensions/scan_barcode.js",
     "assets/pos_bahrain/node_modules/jsbarcode/dist/JsBarcode.all.min.js",
+    "assets/pos_bahrain/js/overrides/currency_rounding.js",
     
 	
 
