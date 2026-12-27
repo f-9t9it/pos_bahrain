@@ -19,7 +19,7 @@ def after_install():
     "fieldtype": "Select",
     "reqd": 1,
     "insert_after": "naming_series",
-    "options": ""
+    "options": "PO.YY.-######"
     },
     {"custom_field_name":"POS Profile-custom_pos_closing_series_",
     "fieldname": "custom_pos_closing_series_",
@@ -27,7 +27,7 @@ def after_install():
     "fieldtype": "Select",
     "reqd": 1,
     "insert_after": "custom_pos_opening_series_",
-    "options": ""
+    "options": "PC.YY.-######"
     }
 
     ]
